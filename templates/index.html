@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube SEO Pipeline</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="logo">
+                <span class="logo-icon">&#9654;</span>
+                <span>YT SEO Pipeline</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" class="nav-link active" data-tab="full">Full Pipeline</a></li>
+                <li><a href="#" class="nav-link" data-tab="research">Keyword Research</a></li>
+                <li><a href="#" class="nav-link" data-tab="compete">Competition</a></li>
+                <li><a href="#" class="nav-link" data-tab="optimize">Optimize</a></li>
+                <li><a href="#" class="nav-link" data-tab="score">Score Checker</a></li>
+                <li><a href="#" class="nav-link" data-tab="trends">Trends</a></li>
+                <li><a href="#" class="nav-link" data-tab="rank">Rank Tracker</a></li>
+                <li><a href="#" class="nav-link" data-tab="performance">Performance</a></li>
+                <li><a href="#" class="nav-link" data-tab="reports">Reports</a></li>
+                <li><a href="#" class="nav-link" data-tab="health">Health Check</a></li>
+                <li><a href="#" class="nav-link" data-tab="keys">API Keys</a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <span class="status-dot"></span>
+                <span id="status-text">Ready</span>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="content">
+            <!-- Full Pipeline Tab -->
+            <section id="tab-full" class="tab active">
+                <h1>Full SEO Pipeline</h1>
+                <p class="subtitle">Research + Competition + Optimize + Score — all in one run</p>
+                <div class="form-card">
+                    <div class="form-row">
+                        <div class="form-group flex-2">
+                            <label>Video Topic</label>
+                            <input type="text" id="full-topic" placeholder="e.g. Python tutorial for beginners 2026">
+                        </div>
+                        <div class="form-group flex-1">
+                            <label>Niche</label>
+                            <select id="full-niche"></select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group flex-2">
+                            <label>Channel Name (optional)</label>
+                            <input type="text" id="full-channel" placeholder="Your channel name">
+                        </div>
+                        <div class="form-group">
+                            <label>Language</label>
+                            <select id="full-language"></select>
+                        </div>
+                        <div class="form-group flex-1">
+                            <button class="btn btn-primary btn-lg" onclick="runFull()">Run Full Pipeline</button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Transcript (optional)</label>
+                        <textarea id="full-transcript" rows="4" placeholder="Paste video transcript for better optimization..."></textarea>
+                    </div>
+                </div>
+                <div id="full-results" class="results-area"></div>
+            </section>
+
+            <!-- Keyword Research Tab -->
+            <section id="tab-research" class="tab">
+                <h1>Keyword Research</h1>
+                <p class="subtitle">Discover high-opportunity keywords from YouTube Suggest API + Data API</p>
+                <div class="form-card">
+                    <div class="form-row">
+                        <div class="form-group flex-2">
+                            <label>Topic</label>
+                            <input type="text" id="research-topic" placeholder="e.g. ethical hacking course">
+                        </div>
+                        <div class="form-group flex-1">
+                            <label>Niche</label>
+                            <select id="research-niche"></select>
+                        </div>
+                        <div class="form-group">
+                            <label>Language</label>
+                            <select id="research-language"></select>
+                        </div>
+                        <div class="form-group">
+                            <label>Max Keywords</label>
+                            <input type="number" id="research-max" value="30" min="5" max="100">
+                        </div>
+                        <div class="form-group" style="align-self:flex-end">
+                            <button class="btn btn-primary" onclick="runResearch()">Research</button>
+                        </div>
+                    </div>
+                </div>
+                <div id="research-results" class="results-area"></div>
+            </section>
+
+            <!-- Competition Tab -->
+            <section id="tab-compete" class="tab">
+                <h1>Competition Analysis</h1>
+                <p class="subtitle">Analyze top results to gauge keyword difficulty and find content gaps</p>
+                <div class="form-card">
+                    <div class="form-row">
+                        <div class="form-group flex-2">
+                            <label>Keyword</label>
+                            <input type="text" id="compete-keyword" placeholder="e.g. dropshipping tutorial 2026">
+                        </div>
+                        <div class="form-group" style="align-self:flex-end">
+                            <button class="btn btn-primary" onclick="runCompete()">Analyze</button>
+                        </div>
+                    </div>
+                </div>
+                <div id="compete-results" class="results-area"></div>
+            </section>
+
+            <!-- Optimize Tab -->
+            <section id="tab-optimize" class="tab">
+                <h1>Metadata Optimizer</h1>
+                <p class="subtitle">Generate SEO-optimized titles, descriptions, and tags via GPT-4o</p>
+                <div class="form-card">
+                    <div class="form-row">
+                        <div class="form-group flex-2">
+                            <label>Video Topic</label>
+                            <input type="text" id="opt-topic" placeholder="e.g. Complete Kubernetes course for DevOps">
+                        </div>
+                        <div class="form-group flex-1">
+                            <label>Niche</label>
+                            <select id="opt-niche"></select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group flex-1">
+                            <label>Channel Name</label>
+                            <input type="text" id="opt-channel" placeholder="Channel name">
+                        </div>
+                        <div class="form-group flex-1">
+                            <label>Video Type</label>
+                            <select id="opt-type">
+                                <option value="long">Long Form</option>
+                                <option value="short">Short / Clip</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Language</label>
+                            <select id="opt-language"></select>
+                        </div>
+                        <div class="form-group" style="align-self:flex-end">
+                            <button class="btn btn-primary" onclick="runOptimize()">Optimize</button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Transcript (optional)</label>
+                        <textarea id="opt-transcript" rows="4" placeholder="Paste video transcript..."></textarea>
+                    </div>
+                </div>
+                <div id="optimize-results" class="results-area"></div>
+            </section>
+
+            <!-- Score Tab -->
+            <section id="tab-score" class="tab">
+                <h1>SEO Score Checker</h1>
+                <p class="subtitle">Score your existing metadata 0-100 with improvement suggestions</p>
+                <div class="form-card">
+                    <div class="form-row">
+                        <div class="form-group flex-2">
+                            <label>Title</label>
+                            <input type="text" id="score-title" placeholder="Your video title">
+                        </div>
+                        <div class="form-group flex-1">
+                            <label>Primary Keyword</label>
+                            <input type="text" id="score-keyword" placeholder="Main keyword">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea id="score-desc" rows="5" placeholder="Your video description..."></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group flex-2">
+                            <label>Tags (comma-separated)</label>
+                            <input type="text" id="score-tags" placeholder="tag1, tag2, tag3, ...">
+                        </div>
+                        <div class="form-group" style="align-self:flex-end">
+                            <button class="btn btn-primary" onclick="runScore()">Score</button>
+                        </div>
+                    </div>
+                </div>
+                <div id="score-results" class="results-area"></div>
+            </section>
+
+            <!-- Trends Tab -->
+            <section id="tab-trends" class="tab">
+                <h1>Trend Detection</h1>
+                <p class="subtitle">Find rising keywords and trending topics in your niche</p>
+                <div class="form-card">
+                    <div class="form-row">
+                        <div class="form-group flex-1">
+                            <label>Niche</label>
+                            <select id="trends-niche"></select>
+                        </div>
+                        <div class="form-group">
+                            <label>Lookback (days)</label>
+                            <input type="number" id="trends-days" value="30" min="7" max="90">
+                        </div>
+                        <div class="form-group" style="align-self:flex-end">
+                            <button class="btn btn-primary" onclick="runTrends()">Detect Trends</button>
+                        </div>
+                    </div>
+                </div>
+                <div id="trends-results" class="results-area"></div>
+            </section>
+
+            <!-- Reports Tab -->
+            <section id="tab-reports" class="tab">
+                <h1>Past Reports</h1>
+                <p class="subtitle">View previously generated SEO optimization reports</p>
+                <div class="form-card" style="padding: 12px">
+                    <button class="btn btn-secondary" onclick="loadReports()">Refresh Reports</button>
+                </div>
+                <div id="reports-results" class="results-area"></div>
+            </section>
+
+            <!-- Rank Tracker Tab -->
+            <section id="tab-rank" class="tab">
+                <h1>Rank Tracker</h1>
+                <p class="subtitle">Track where your video ranks for specific keywords</p>
+                <div class="form-card">
+                    <div class="form-row">
+                        <div class="form-group flex-1">
+                            <label>Video ID</label>
+                            <input type="text" id="rank-video" placeholder="e.g. dQw4w9WgXcQ">
+                        </div>
+                        <div class="form-group flex-2">
+                            <label>Keywords (comma-separated)</label>
+                            <input type="text" id="rank-keywords" placeholder="e.g. python tutorial, learn python, python course">
+                        </div>
+                        <div class="form-group">
+                            <label>Depth</label>
+                            <input type="number" id="rank-depth" value="50" min="10" max="50">
+                        </div>
+                        <div class="form-group" style="align-self:flex-end">
+                            <button class="btn btn-primary" onclick="runRank()">Track</button>
+                        </div>
+                    </div>
+                </div>
+                <div id="rank-results" class="results-area"></div>
+            </section>
+
+            <!-- Performance Tab -->
+            <section id="tab-performance" class="tab">
+                <h1>Performance Log</h1>
+                <p class="subtitle">Log video performance to improve future optimizations via historical learning</p>
+                <div class="form-card">
+                    <div class="form-row">
+                        <div class="form-group flex-1">
+                            <label>Video ID</label>
+                            <input type="text" id="perf-video" placeholder="e.g. dQw4w9WgXcQ">
+                        </div>
+                        <div class="form-group flex-1">
+                            <label>Niche</label>
+                            <select id="perf-niche"></select>
+                        </div>
+                        <div class="form-group flex-1">
+                            <label>Title Used</label>
+                            <input type="text" id="perf-title" placeholder="The title you published">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group flex-1">
+                            <label>CTR (%)</label>
+                            <input type="number" id="perf-ctr" step="0.1" min="0" max="100" placeholder="e.g. 8.5">
+                        </div>
+                        <div class="form-group flex-1">
+                            <label>Views (30 days)</label>
+                            <input type="number" id="perf-views" min="0" placeholder="e.g. 15000">
+                        </div>
+                        <div class="form-group flex-1">
+                            <label>SEO Score</label>
+                            <input type="number" id="perf-score" min="0" max="100" placeholder="e.g. 85">
+                        </div>
+                        <div class="form-group" style="align-self:flex-end">
+                            <button class="btn btn-primary" onclick="logPerformance()">Log</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-card" style="padding:12px">
+                    <div class="form-row">
+                        <div class="form-group flex-1">
+                            <label>Filter by Niche</label>
+                            <select id="perf-filter-niche"><option value="">All Niches</option></select>
+                        </div>
+                        <div class="form-group" style="align-self:flex-end">
+                            <button class="btn btn-secondary" onclick="loadPerformance()">Load History</button>
+                        </div>
+                    </div>
+                </div>
+                <div id="performance-results" class="results-area"></div>
+            </section>
+
+            <!-- Health Check Tab -->
+            <section id="tab-health" class="tab">
+                <h1>Health Check</h1>
+                <p class="subtitle">Verify all pipeline dependencies are working before running</p>
+                <div class="form-card" style="padding:12px">
+                    <button class="btn btn-primary" onclick="runHealthCheck()">Run Health Check</button>
+                </div>
+                <div id="health-results" class="results-area"></div>
+            </section>
+
+            <!-- API Keys Tab -->
+            <section id="tab-keys" class="tab">
+                <h1>API Keys</h1>
+                <p class="subtitle">Manage YouTube Data API keys with auto-rotation</p>
+                <div class="form-card">
+                    <div class="form-row">
+                        <div class="form-group flex-2">
+                            <label>Add YouTube API Key</label>
+                            <input type="text" id="key-input" placeholder="AIzaSy...">
+                        </div>
+                        <div class="form-group" style="align-self:flex-end">
+                            <button class="btn btn-primary" onclick="addKey()">Add Key</button>
+                        </div>
+                    </div>
+                </div>
+                <div id="keys-results" class="results-area"></div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading" class="loading-overlay" style="display:none">
+        <div class="spinner"></div>
+        <p id="loading-text">Processing...</p>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
