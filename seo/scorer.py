@@ -44,7 +44,7 @@ def score_metadata(
     fresh_result = _score_freshness(title, description, tags)
 
     # Weighted total
-    total = int(
+    total = round(
         title_result["score"] * SCORE_WEIGHTS["title"] +
         desc_result["score"] * SCORE_WEIGHTS["description"] +
         tag_result["score"] * SCORE_WEIGHTS["tags"] +
